@@ -1,0 +1,11 @@
+{
+  "name": "idiolect-ai",
+  "version": "0.10.1",
+  "description": "Write and revise emails, messages, posts, replies, and docs in your own style, using your Idiolect AI Writing Profile.",
+  "mcpServers": {
+    "idiolect": {
+      "httpUrl": "https://idiolect.app/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
