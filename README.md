@@ -1,7 +1,5 @@
 # Idiolect AI MCP server
 
-[![idiolect-mcp MCP server](https://glama.ai/mcp/servers/Moshpit-Labs/idiolect-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Moshpit-Labs/idiolect-mcp)
-
 Write and revise emails, messages, posts, replies, and docs in your voice with your portable
 Writing Profile. Idiolect AI creates new writing directly from your request and revises text
 you supply. You do not need to fetch a profile before writing.
