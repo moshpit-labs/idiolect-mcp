@@ -1,12 +1,12 @@
 {
   "name": "idiolect-mcp",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "mcpName": "app.idiolect/idiolect-ai",
   "type": "module",
   "bin": {
     "idiolect-mcp": "server.mjs"
   },
-  "description": "MCP server that gives any MCP-compatible AI (Claude, etc.) your Idiolect AI voice \u2014 make AI write as you. https://idiolect.app",
+  "description": "Idiolect AI MCP server: write and revise emails, messages, posts and docs in your own style, with your Writing Profile. https://idiolect.app",
   "keywords": [
     "mcp",
     "model-context-protocol",

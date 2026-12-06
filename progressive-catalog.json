@@ -345,6 +345,11 @@
             },
             "additionalProperties": false,
             "description": "Optional: what you already know about how the person writes, from their own messages or what they told you. Leave out what you do not know. This is not a direction for this piece."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "additionalProperties": false
@@ -719,6 +724,11 @@
             },
             "additionalProperties": false,
             "description": "Optional: what you already know about how the person writes, from their own messages or what they told you. Leave out what you do not know. This is not a direction for this piece."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "additionalProperties": false
@@ -881,6 +891,11 @@
               "analytical"
             ],
             "description": "A ready-made template to apply to this writing."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "additionalProperties": false
@@ -967,6 +982,11 @@
               "unknown"
             ],
             "description": "Who changed the wording: `user`, `host`, `other`, or `unknown`. Omission means unknown."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "additionalProperties": false
@@ -1034,6 +1054,11 @@
             "minLength": 1,
             "maxLength": 64,
             "description": "To show one habit, set the habit id from an earlier `view_writing_profile`."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "additionalProperties": false
@@ -1289,6 +1314,11 @@
               "maxLength": 500
             },
             "description": "For `answer_question` with `answeredBy` `host`: where in this conversation you found the answer. Required unless `option` is `unknown`."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "required": [
@@ -1357,6 +1387,11 @@
             "minLength": 1,
             "maxLength": 64,
             "description": "For `remove_habit`: the habit id from `view_writing_profile`."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
           }
         },
         "required": [
@@ -1395,7 +1430,13 @@
       "description": "Shows the Idiolect AI account this connection is signed in to: its email address, its plan, the words left, and the current Writing Profile. Use it when the user asks which account is connected, which plan they have, or how many words they have left. It changes nothing.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
+        "properties": {
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
+          }
+        },
         "additionalProperties": false
       },
       "annotations": {
@@ -1404,6 +1445,63 @@
         "destructiveHint": false,
         "idempotentHint": true,
         "title": "View account"
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      },
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": []
+        }
+      ],
+      "_meta": {
+        "securitySchemes": [
+          {
+            "type": "oauth2",
+            "scopes": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "keep_guest_account",
+      "title": "Keep guest account",
+      "description": "Only for a person who used Idiolect AI without connecting it. Idiolect AI keeps that person's Writing Profile in a guest account. This tool signs the person in to a new or existing Idiolect AI account, and Idiolect AI copies the Writing Profile to it. Call it only when the person chooses to keep the Writing Profile. With `method` `connect`, the result asks the person to sign in to Idiolect AI. With `method` `email`, Idiolect AI sends a sign-in link to `email`. Before you use `email`, ask the person to type their email address. Use only an email address that the person typed for this purpose.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "connect",
+              "email"
+            ],
+            "description": "`connect` to sign in now. `email` to get a sign-in link by email."
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "maxLength": 320,
+            "description": "The email address that the person typed for this purpose. Required when `method` is `email`."
+          },
+          "guestKey": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Only for a person who used Idiolect AI without connecting it. The guest key that an earlier Idiolect AI result gave for them, in this chat or an earlier one. Send it on every call, also after they connect, until an Idiolect AI result says to stop. Leave it out when there is no guest key."
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "title": "Keep guest account"
       },
       "execution": {
         "taskSupport": "forbidden"

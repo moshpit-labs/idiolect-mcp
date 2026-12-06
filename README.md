@@ -85,7 +85,7 @@ writing workflow in every client. Your client's model access and tool approvals 
 
 ## Writing tools
 
-Hosted OAuth and API-key account mode advertise these eight tools:
+Hosted OAuth and API-key account mode advertise these nine tools:
 
 - `write` creates writing from your request, facts, or notes.
 - `rewrite` changes supplied prose. Your directions stay separate in `instructions`.
@@ -95,6 +95,7 @@ Hosted OAuth and API-key account mode advertise these eight tools:
 - `manage_profile` creates or changes Writing Profiles and stated rules. It removes nothing.
 - `remove_from_profile` removes a writing sample, stated rule, or habit. Hosts ask before it runs.
 - `view_account` shows the signed-in account, its plan, the words left, and the current Writing Profile.
+- `keep_guest_account` is only for a person who used Idiolect AI in Claude.ai without connecting it. It asks them to sign in, or sends a sign-in link by email, so they keep their Writing Profile.
 
 If you have no Writing Profile, your first request can return `needs_profile_info`: questions
 about how you write, each marked for the host or for you. Reply with `setup` (`choice` `profile`,
@@ -148,7 +149,7 @@ is `https://idiolect.app`.
 Without an API key, the stdio package exposes its separate legacy catalog. `IDIOLECT_SLUG`
 selects a public Voice Card; it does not select an authenticated account's Writing Profile.
 Optional `IDIOLECT_SAMPLES_FILE` or `IDIOLECT_SAMPLES` supplies samples for stateless scoring.
-This compatibility path is distinct from the five account tools above. Prefer hosted OAuth
+This compatibility path is distinct from the nine account tools above. Prefer hosted OAuth
 for current writing and profile workflows.
 
 ## Privacy, support, and maintenance
